@@ -1,85 +1,67 @@
-# pizzabox
-## PizzaBox is a console-based pizza ordering application.
+# project 1: store application
+## DUE April 2, 2021 Arlington .NET / Mark Moore
 
-### architecture (REQUIRED)
-* [solution] PizzaBox.sln
-* [project - console] PizzaBox.Client.csproj
-* [project - classlib] PizzaBox.Domain.csproj
-* [folder] Abstracts
-* [folder] Interfaces
-* [folder] Models
-* [folder] Singletons
-* [project - classlib ] PizzaBox.Storing.csproj
-* [folder] Repositories
-* [project - xunit] PizzaBox.Testing.csproj
-* [folder] Tests
+***
 
-## requirements
-### The application is centered around the interaction of 4 main objects:
+You will create a "Store Application" for a store type of your choosing (i.e. a chain of grocery stores, a chain or jewelry stores, clothing, skateboards, etc). You will create an HTML/CSS/JS user interface Front-end (FE) that allows the user to log in, choose a store from a list of locations, view all the available products of that store, fill a cart with a user-chosen number and type of products (from a single store at a time), and then check out. The user will be able to view details of only their own past orders but will be able to view a history of order summaries (customer name and total) of any one specific location (at a time). You do not need to include an admin access. Assume any user can do/view these things. Upon log-out, the program will not quit but allow another user to log in.
+The FE will utilize a .NET ASP.NET WebAPI to store data. The WebAPI will use Entity Framework to persist data to a SSMS database.
 
-Customer
-* Order
-* Pizza
-* Store
-* store
-* [required] there should exist at least 2 stores for a customer to choose from
-* [required] each store should be able to view any and all of their placed orders
-* [required] each store should be able to view any and all of their sales (weekly, monthly, quarterly)
+Please put thought into following SOLID principles. I will be looking for modularization of methods and creation of classes to handle logically related functionality.
 
-order
-* [required] each order must be able to modify its collection of pizzas
-* [required] each order must be able to compute its pricing
-* [required] each order must be limited to a total pricing of no more than 50
-* [required] each order must be limited to a collection of pizzas of no more than 50
-
-pizza
-* [required] each pizza must be able to have a crust
-* [required] each pizza must be able to have a size
-* [required] each pizza must be able to have toppings
-* [required] each pizza must be able to compute its pricing
-* [required] each pizza must have no less than 2 default toppings
-* [required] each pizza must have no more than 5 total toppings
-
-customer
-* [required] must be able to view its order history
-* [required] must be able to only order from 1 location in a 24-hour period with no reset
-* [required] must be able to only order once in a 2-hour period
-
-technologies
-* .NET Core - C#
-* .NET Core - EF + SQL
-* .NET Core - xUnit
-
-### timelines
-* due on Mar-17 at 9am Central
-* present on Mar-17 starting at 9:0am Central
-* try to implement as many requirements as you can (don't push to get all done)
-* should be an mvp (minimum viable product) status
-* able to at least place an order with 1 pizza
-* able to at least have 10 total validation unit tests for Customer, Order, Pizza, Store
-* able to save a placed order including customer info, pizza info, store info
-
-as a customer
-* should be able to launch application
-* should be able to view all stores
-* should be able to select a store
-* should be to place an order
-* should be able to choose either custom or pre-set pizzas
-for a custom pizza
-* should be able to choose crust, size and toppings
-for a preset pizza
-* should be able to choose pizza and size
-* should be able to view a preview of the order in progress
-* should be able to modify the order in progress (add/remove pizza)
-* should be able to place/checkout the order in progress
-* should be able to view order history
-* should be able to make new order
-
-### store story
-as a store, i should be able to:
-* access the application
-* select options for order history, sales
-* if order history
-* select options for all store orders and orders associated to a user (filtering)
-* if sales
-* see pizza type, count, revenue by week or by month
+### functionality 
+* place orders at store locations
+* add a new customer 
+* search customers by name 
+* display details of an order 
+* display all order history of a store location 
+* display all order history of a customer 
+* client-side validation (in HTML/JS)
+* exception handling 
+* persistent data (no prices, customers, order history, store locations, etc. hardcoded in C# or JS)
+* logging where appropriate
+* (optional: order history can be sorted by earliest, latest, cheapest, most expensive, etc) 
+* (optional: get a suggested order for a customer based on his order history) 
+* (optional: display statistics based on order history) 
+* (optional: asynchronous network & file I/O) 
+### design
+* use EF Core (either database-first approach or code-first approach) 
+* use a SQL DB in third normal form (3NF) 
+* Use the most restricted access possible. (i.e. don't use public fields, instead use protected fields (etc) or public properties with private fields)
+* define and use at least one interface
+* (optional: Deploy to publicly available Azure App Service website)
+### core / domain and business logic 
+* is .NET class library 
+* contains all business logic 
+* contains domain classes (customer, order, store, product, etc.) 
+* documentation with <summary> XML comments on all public types and members
+### customer 
+* has first name, last name, etc. 
+* (optional: has a default store location to order from) 
+### order details
+* has a store location 
+* has a customer 
+* has order completion time
+* can contain multiple types and quantities of product in the same order
+* rejects orders with unreasonably high product quantities (or more than is available) 
+* (optional: some additional business rules, like special deals, bundles) 
+### location 
+* has an inventory 
+* inventory decreases when orders are accepted 
+* rejects orders that cannot be fulfilled with remaining inventory 
+* (optional: for a product, more than one inventory item decrements when ordering that product) 
+### product
+* has a description, price, quantity available, etc.
+### user interface 
+* HTML, CSS, and JavaScript pages that utilize a ASP.NET Core WebAPI
+* separate request processing and presentation concerns with MVC pattern 
+* customize the styling using stylesheets 
+* keep CodeNamesLikeThis out of the visible UI.
+### data access
+* contained in separate class library project
+* use Dependency Injection for database context 
+* contains EF Core DbContext and entity classes 
+* contains data access logic but no business logic 
+* use Repository Pattern for Separation of Concerns 
+### test 
+* at least 20 test methods 
+* focus on unit testing business logic
